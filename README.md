@@ -42,6 +42,7 @@ book while I study), and in free time plays her handheld, checks a pocket watch 
 | **Talks like a friend** | Natural voice conversations on phone and laptop; short spoken replies; keeps the chat going |
 | **Texts you first** | A friendly check-in once a day that follows up on what I told it, plus nudges when something matters |
 | **Calls** | Rings my phone like a real call: morning briefing, evening recap, or "call me at 4 about the lab report" |
+| **Daily calls & repeats** | "Call me every day at 9", "remind me every Monday": calls and reminders that repeat on their own |
 | **Calendar & to-dos** | Google Calendar and Tasks by voice; changes show live in the real calendar app |
 | **Study planner** | Give it a syllabus and a deadline: it splits the topics around my timetable and books every session |
 | **Goals & streaks** | Habits with weekly targets, check-ins, streaks and an evening recap |
@@ -52,6 +53,7 @@ book while I study), and in free time plays her handheld, checks a pocket watch 
 | **News & web** | Follows stories I care about, reads any link I share, searches the web for live answers |
 | **Slides** | Upload lecture slides and it walks me through them out loud |
 | **Memory** | Remembers routines, people and preferences across devices |
+| **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and the time, tap to talk to her out loud, a motion sensor says hello when I sit down, and if she gets knocked over she asks for help and pings my phone |
 
 ## How it's built
 
@@ -85,6 +87,7 @@ flowchart LR
 | Integrations | Google Calendar, Tasks and Gmail APIs; Health Connect; Google News |
 | App | Expo / React Native (Android + web), custom Kotlin module (calls, picture-in-picture, Clock app) |
 | Look | Hand-made pixel art and pixel effects (pixelfx), Silkscreen / Pixelify Sans / Nunito |
+| Hardware | ESP32, OLED, I2S mic + amp, MPU6050 and PIR sensors, OpenSCAD-designed 3D-printed body; audio streamed over Tailscale Funnel |
 | Plumbing | Expo push + Firebase, over-the-air updates, Tailscale to reach the laptop from anywhere |
 | Cost | Free: every service runs on a free tier |
 
