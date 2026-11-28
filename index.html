@@ -152,6 +152,63 @@
   .ghost { position: absolute; left: calc(100% - var(--col) + 24px); top: 26%; font-size: clamp(16px, 1.5vw, 24px); line-height: 1.2; white-space: nowrap; color: rgba(var(--ink-rgb), .12); }
   .counter { position: absolute; right: var(--col); bottom: 10%; font: 400 11px var(--mono); letter-spacing: .05em; color: var(--dim); }
 
+  /* hardware (the desk body) */
+  #hardware { height: auto; min-height: 100vh; padding: 13vh var(--col) 10vh; overflow: hidden; }
+  #hardware .ahead { position: relative; left: auto; right: auto; top: auto; }
+  .hw-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 44px; }
+  .hw-grid > *, .hw-flow > *, .hw-parts > * { min-width: 0; }
+  .hw-copy { padding: 0 34px 0 1px; }
+  .hw-copy h2 { margin: 0 0 18px; font-size: clamp(28px, 3.05vw, 54px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+  .hw-copy p { margin: 0 0 26px; max-width: 440px; font-size: 14.5px; line-height: 1.55; color: rgba(var(--ink-rgb), .78); }
+  .hw-does { border-top: 1px solid var(--grid); font: 400 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .hw-does div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+  .hw-does b { font-weight: 500; color: #6fa8ff; }
+  .hw-does span { color: rgba(var(--ink-rgb), .72); text-transform: none; font-family: var(--sans); font-size: 13.5px; letter-spacing: 0; }
+  .hw-fig { align-self: start; position: relative; margin: 0 0 0 34px; border: 1px solid rgba(var(--ink-rgb), .3); background: rgba(var(--bg-rgb), .72); padding: 26px 22px 16px; }
+  .hw-fig .br { position: absolute; width: 7px; height: 7px; border: 1px solid var(--ink); }
+  .hw-fig svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; height: auto; }
+  .hw-fig figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--grid); font: 400 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+  .hw-fig figcaption b { font-weight: 500; color: var(--ink); }
+  .hw-eyes .m { opacity: 0; transition: opacity .35s; }
+  .hw-eyes .m.on { opacity: 1; }
+  .hw-eyes .look { transition: transform .6s var(--ease); }
+  .hw-eyes .blink { transform-box: fill-box; transform-origin: center; animation: hwblink 4.2s infinite; }
+  @keyframes hwblink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+  .hw-sub { margin: 56px 0 14px 1px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: #6fa8ff; }
+  .hw-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--grid); background: rgba(var(--bg-rgb), .72); }
+  .hw-flow div { position: relative; padding: 16px 16px 18px; border-right: 1px solid var(--grid); }
+  .hw-flow div:last-child { border-right: 0; }
+  .hw-flow div:not(:last-child)::after { content: "→"; position: absolute; right: -8px; top: 14px; width: 16px; text-align: center; background: var(--bg); color: #4c8dff; font: 500 12px var(--mono); z-index: 1; }
+  .hw-flow i { display: block; font: 400 10px var(--mono); font-style: normal; letter-spacing: .06em; color: var(--dim); margin-bottom: 8px; }
+  .hw-flow b { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .hw-flow span { display: block; font-size: 12.5px; line-height: 1.45; color: rgba(var(--ink-rgb), .68); }
+  .hw-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--grid); border-left: 1px solid var(--grid); background: rgba(var(--bg-rgb), .72); }
+  .hw-parts div { padding: 14px 16px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
+  .hw-parts b { display: block; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+  .hw-parts span { font-size: 12.5px; line-height: 1.4; color: rgba(var(--ink-rgb), .62); }
+  .hw-note { margin: 14px 0 0 1px; font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+  @media (max-width: 900px) {
+    #hardware { padding: 110px 16px 60px; }
+    .hw-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    #hardware .ahead .role { display: none; }
+    .hw-fig { padding: 18px 10px 12px; }
+    .hw-fig figcaption { flex-direction: column; gap: 4px; }
+    .hw-copy { padding: 0; }
+    .hw-fig { margin: 0; }
+    .hw-copy h2, .hw-copy p, .hw-does { background: rgba(var(--bg-rgb), .88); }
+    .hw-does div { grid-template-columns: 96px 1fr; }
+    .hw-flow { grid-template-columns: minmax(0, 1fr); }
+    .hw-flow div { border-right: 0; border-bottom: 1px solid var(--grid); }
+    .hw-flow div:last-child { border-bottom: 0; }
+    .hw-flow div:not(:last-child)::after { content: "↓"; right: auto; left: 16px; top: auto; bottom: -9px; }
+    .hw-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hw-eyes .blink { animation: none; }
+    .hw-eyes .look, .hw-eyes .m { transition: none; }
+  }
+
   footer { position: relative; z-index: 5; height: 30vh; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-top: 1px solid var(--grid); background: linear-gradient(rgba(var(--bg-rgb), .55), var(--bg) 60%); text-align: center; padding: 0 16px; }
   footer .stack { font: 400 11px var(--mono); letter-spacing: .05em; color: var(--dim); text-transform: uppercase; }
   footer .links { display: flex; gap: 22px; font: 400 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
@@ -190,7 +247,7 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="guides" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<div class="topbar"><span><b>New:</b> Orion now counts calories from a photo of your plate ↗</span><button type="button" aria-label="Dismiss">×</button></div>
+<div class="topbar"><span><a href="#hardware"><b>New:</b> Orion has a desk body: pixel eyes, and you can talk to her ↗</a></span><button type="button" aria-label="Dismiss">×</button></div>
 
 <nav>
   <a class="logo" href="#intro" aria-label="Orion home">
@@ -201,7 +258,7 @@
     </svg>
     ORION
   </a>
-  <div class="menu"><a href="#features">Features</a><a href="#agents">Agents</a><a href="#stack">Stack</a><a href="privacy.html">Privacy</a></div>
+  <div class="menu"><a href="#features">Features</a><a href="#agents">Agents</a><a href="#hardware">Hardware</a><a href="#stack">Stack</a><a href="privacy.html">Privacy</a></div>
   <a class="pad" href="https://github.com/Pranavvjay">GitHub ↗</a>
   <div class="cta-cell"><a class="cta" href="#features"><span class="dots">••</span> Meet Orion</a></div>
 </nav>
@@ -257,6 +314,97 @@
     <div class="ghost" id="ghost" aria-hidden="true"></div>
     <div class="counter" id="aCount"></div>
   </section>
+  <section id="hardware" data-label="HARDWARE">
+    <div class="ahead rv d1">
+      <span class="idx">HARDWARE <span>04</span></span>
+      <span>•</span>
+      <span class="who">Her desk body</span>
+      <span class="role">ESP32 · no soldering · 3D printed</span>
+    </div>
+    <div class="hw-grid">
+      <div class="hw-copy rv d2">
+        <h2>She lives on my desk, too.</h2>
+        <p>A small robot with pixel eyes that show how she's feeling, the same Orion as on the phone. Tap her head and just talk: she listens, thinks on the server and answers out loud. Everything is plugged together with jumper wires, so no soldering at all.</p>
+        <div class="hw-does">
+          <div><b>Moods</b><span>Her OLED eyes follow the app: calm, happy, thinking, sleepy at night.</span></div>
+          <div><b>Talk</b><span>Tap to talk. She stops listening when you pause and replies through her speaker.</span></div>
+          <div><b>Hello</b><span>A motion sensor notices when I sit down and she wakes up to greet me.</span></div>
+          <div><b>Help!</b><span>If she's knocked over she looks dizzy, asks for help and pings my phone.</span></div>
+          <div><b>Clock</b><span>Shows the time between moods.</span></div>
+        </div>
+      </div>
+      <figure class="hw-fig rv d3">
+        <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+        <svg viewBox="0 0 400 330" role="img" aria-label="Drawing of Orion's desk body: a rounded robot head with headphones, a motion sensor dome on top and two glowing pixel eyes on its screen">
+          <defs>
+            <linearGradient id="hwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38d3f5"/><stop offset=".55" stop-color="#4c8dff"/><stop offset="1" stop-color="#7b61ff"/></linearGradient>
+            <filter id="hwglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- desk line -->
+          <path d="M20 306 H380" stroke="rgba(240,237,230,.18)"/>
+          <!-- headband and cups -->
+          <path d="M92 132 Q92 34 200 34 Q308 34 308 132" fill="none" stroke="url(#hwg)" stroke-width="7" stroke-linecap="round"/>
+          <rect x="70" y="124" width="34" height="92" rx="14" fill="#121216" stroke="url(#hwg)" stroke-width="2"/>
+          <rect x="296" y="124" width="34" height="92" rx="14" fill="#121216" stroke="url(#hwg)" stroke-width="2"/>
+          <!-- motion sensor dome -->
+          <path d="M176 74 A24 24 0 0 1 224 74 Z" fill="#e9e6df" opacity=".85"/>
+          <path d="M184 66 Q200 58 216 66" fill="none" stroke="rgba(10,10,11,.25)"/>
+          <!-- head -->
+          <rect x="96" y="74" width="208" height="226" rx="34" fill="#141418" stroke="rgba(240,237,230,.55)" stroke-width="1.5"/>
+          <!-- face screen -->
+          <rect x="122" y="104" width="156" height="104" rx="12" fill="#05080c" stroke="rgba(240,237,230,.3)"/>
+          <g class="hw-eyes" filter="url(#hwglow)" fill="#8ae6ff">
+            <g class="look" id="hwLook">
+              <g class="m on" data-m="calm"><rect class="blink" x="152" y="132" width="30" height="40" rx="9"/><rect class="blink" x="218" y="132" width="30" height="40" rx="9"/></g>
+              <g class="m" data-m="happy" fill="none" stroke="#8ae6ff" stroke-width="7" stroke-linecap="round"><path d="M150 162 Q167 136 184 162"/><path d="M216 162 Q233 136 250 162"/></g>
+              <g class="m" data-m="listening"><rect x="148" y="126" width="38" height="52" rx="12"/><rect x="214" y="126" width="38" height="52" rx="12"/></g>
+              <g class="m" data-m="thinking"><rect x="156" y="128" width="26" height="24" rx="7"/><rect x="222" y="128" width="26" height="24" rx="7"/><circle cx="186" cy="188" r="3"/><circle cx="200" cy="188" r="3"/><circle cx="214" cy="188" r="3"/></g>
+              <g class="m" data-m="sleepy"><rect x="150" y="152" width="34" height="7" rx="3.5"/><rect x="216" y="152" width="34" height="7" rx="3.5"/><text x="258" y="132" font-family="IBM Plex Mono, monospace" font-size="14">z</text><text x="268" y="120" font-family="IBM Plex Mono, monospace" font-size="10">z</text></g>
+            </g>
+          </g>
+          <!-- touch spot -->
+          <circle cx="200" cy="90" r="5" fill="none" stroke="#c8925a" stroke-width="1.5" opacity=".8"/>
+          <!-- speaker grille -->
+          <g fill="rgba(240,237,230,.35)">
+            <circle cx="200" cy="254" r="2.6"/><circle cx="188" cy="254" r="2.6"/><circle cx="212" cy="254" r="2.6"/><circle cx="176" cy="254" r="2.6"/><circle cx="224" cy="254" r="2.6"/>
+            <circle cx="194" cy="243" r="2.6"/><circle cx="206" cy="243" r="2.6"/><circle cx="182" cy="243" r="2.6"/><circle cx="218" cy="243" r="2.6"/>
+            <circle cx="194" cy="265" r="2.6"/><circle cx="206" cy="265" r="2.6"/><circle cx="182" cy="265" r="2.6"/><circle cx="218" cy="265" r="2.6"/>
+            <circle cx="200" cy="232" r="2.6"/><circle cx="200" cy="276" r="2.6"/>
+          </g>
+          <!-- labels -->
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing=".6" fill="rgba(240,237,230,.55)">
+            <path d="M226 66 L262 48 H318" fill="none" stroke="rgba(240,237,230,.3)"/><text x="322" y="51">MOTION</text>
+            <path d="M122 150 L56 150 L44 138" fill="none" stroke="rgba(240,237,230,.3)"/><text x="6" y="132">OLED EYES</text>
+            <path d="M176 262 L130 286 H64" fill="none" stroke="rgba(240,237,230,.3)"/><text x="10" y="289">SPEAKER</text>
+            <path d="M205 90 L250 18 H300" fill="none" stroke="rgba(240,237,230,.3)"/><text x="304" y="21">TAP TO TALK</text>
+          </g>
+        </svg>
+        <figcaption><span>Mood: <b id="hwMood">CALM</b></span><span>Designed in OpenSCAD · 8.8 × 7.7 × 7.4 cm</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="hw-sub rv d2">How talking to her works</div>
+    <div class="hw-flow rv d3">
+      <div><i>01 · DESK</i><b>Tap &amp; speak</b><span>The I²S mic records at 16 kHz and stops by itself when you pause.</span></div>
+      <div><i>02 · WI-FI</i><b>Stream</b><span>Audio streams live to the server over HTTPS (Tailscale Funnel), with a key.</span></div>
+      <div><i>03 · SERVER</i><b>Understand</b><span>Whisper turns it into text, then the same agent team as the app answers.</span></div>
+      <div><i>04 · SERVER</i><b>Voice</b><span>The reply is spoken by a neural voice and shrunk to 8 kHz so it streams smoothly.</span></div>
+      <div><i>05 · DESK</i><b>Speak back</b><span>The ESP32 buffers it, upsamples and plays it through the amp and speaker.</span></div>
+    </div>
+
+    <div class="hw-sub rv d2">What she's made of</div>
+    <div class="hw-parts rv d3">
+      <div><b>ESP32</b><span>Dual-core Wi-Fi board running the firmware (FreeRTOS tasks for mic, speaker, Wi-Fi)</span></div>
+      <div><b>OLED 128×64</b><span>Her face: pixel eyes for every mood, and the clock</span></div>
+      <div><b>INMP441 mic</b><span>Digital I²S microphone for talking (and noticing a loud clap)</span></div>
+      <div><b>MAX98357A amp</b><span>I²S amplifier driving a small speaker</span></div>
+      <div><b>MPU6050</b><span>Accelerometer and gyro: knows when she falls over</span></div>
+      <div><b>HC-SR501 PIR</b><span>Motion sensor in the dome on her head</span></div>
+      <div><b>Copper-foil touch</b><span>Tap her head to talk, using the ESP32's touch pins</span></div>
+      <div><b>PLA shell</b><span>Press-fit face and lid, pegged headphones, no screws</span></div>
+    </div>
+    <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Real photos coming once the printed body arrives.</p>
+  </section>
 </main>
 
 <footer id="stack">
@@ -304,13 +452,13 @@
   // rail label follows the section in view; blocks fade up when their section appears
   (() => {
     const railLabel = document.getElementById('railLabel');
-    const stops = { INTRO: 0, FEATURES: 31, AGENTS: 62 };
+    const stops = { INTRO: 0, FEATURES: 23, AGENTS: 46, HARDWARE: 69 };
     const obs = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.intersectionRatio > .5) {
+      if (e.intersectionRatio > .5 || e.intersectionRect.height > innerHeight * .5) { // tall sections count once they fill half the screen
         railLabel.querySelector('span').textContent = e.target.dataset.label;
         railLabel.style.top = stops[e.target.dataset.label] + '%';
       }
-    }), { threshold: [0, .5, 1] });
+    }), { threshold: [0, .2, .35, .5, .75, 1] });
     document.querySelectorAll('section').forEach((s) => obs.observe(s));
     const reveal = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
@@ -354,6 +502,29 @@
       }
     }
     loop();
+  })();
+
+  // ---------- desk body: cycle her moods, eyes glance around ----------
+  (() => {
+    const moods = ['calm', 'happy', 'listening', 'thinking', 'calm', 'sleepy'];
+    const label = document.getElementById('hwMood');
+    const look = document.getElementById('hwLook');
+    const groups = document.querySelectorAll('.hw-eyes .m');
+    if (!label || !look) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0, t = 0;
+    setInterval(() => {
+      t++;
+      if (t % 2 === 0) {
+        i = (i + 1) % moods.length;
+        groups.forEach((g) => g.classList.toggle('on', g.dataset.m === moods[i]));
+        label.textContent = moods[i].toUpperCase();
+      }
+      const m = moods[i];
+      const dx = m === 'calm' ? [-8, 0, 8][t % 3] : 0;
+      const dy = m === 'thinking' ? -4 : 0;
+      look.style.transform = `translate(${dx}px, ${dy}px)`;
+    }, 1600);
   })();
 
   // ---------- feature tabs ----------
