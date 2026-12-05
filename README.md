@@ -53,7 +53,7 @@ book while I study), and in free time plays her handheld, checks a pocket watch 
 | **News & web** | Follows stories I care about, reads any link I share, searches the web for live answers |
 | **Slides** | Upload lecture slides and it walks me through them out loud |
 | **Memory** | Remembers routines, people and preferences across devices |
-| **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and the time, tap to talk to her out loud, a motion sensor says hello when I sit down, and if she gets knocked over she asks for help and pings my phone |
+| **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and the time, flip her upside down and back to talk to her out loud, a motion sensor says hello when I sit down, and if she gets knocked over she asks for help and pings my phone |
 
 ## How it's built
 

@@ -324,10 +324,10 @@
     <div class="hw-grid">
       <div class="hw-copy rv d2">
         <h2>She lives on my desk, too.</h2>
-        <p>A small robot with pixel eyes that show how she's feeling, the same Orion as on the phone. Tap her head and just talk: she listens, thinks on the server and answers out loud. Everything is plugged together with jumper wires, so no soldering at all.</p>
+        <p>A small robot with pixel eyes that show how she's feeling, the same Orion as on the phone. Flip her upside down and back, then just talk: she listens, thinks on the server and answers out loud. Everything is plugged together with jumper wires, so no soldering at all.</p>
         <div class="hw-does">
           <div><b>Moods</b><span>Her OLED eyes follow the app: calm, happy, thinking, sleepy at night.</span></div>
-          <div><b>Talk</b><span>Tap to talk. She stops listening when you pause and replies through her speaker.</span></div>
+          <div><b>Talk</b><span>Flip her over and back to talk. She stops listening when you pause and replies through her speaker.</span></div>
           <div><b>Hello</b><span>A motion sensor notices when I sit down and she wakes up to greet me.</span></div>
           <div><b>Help!</b><span>If she's knocked over she looks dizzy, asks for help and pings my phone.</span></div>
           <div><b>Clock</b><span>Shows the time between moods.</span></div>
@@ -376,7 +376,7 @@
             <path d="M226 66 L262 48 H318" fill="none" stroke="rgba(240,237,230,.3)"/><text x="322" y="51">MOTION</text>
             <path d="M122 150 L56 150 L44 138" fill="none" stroke="rgba(240,237,230,.3)"/><text x="6" y="132">OLED EYES</text>
             <path d="M176 262 L130 286 H64" fill="none" stroke="rgba(240,237,230,.3)"/><text x="10" y="289">SPEAKER</text>
-            <path d="M205 90 L250 18 H300" fill="none" stroke="rgba(240,237,230,.3)"/><text x="304" y="21">TAP TO TALK</text>
+            <path d="M205 90 L250 18 H300" fill="none" stroke="rgba(240,237,230,.3)"/><text x="304" y="21">FLIP TO TALK</text>
           </g>
         </svg>
         <figcaption><span>Mood: <b id="hwMood">CALM</b></span><span>Designed in OpenSCAD · 8.8 × 7.7 × 7.4 cm</span></figcaption>
@@ -385,7 +385,7 @@
 
     <div class="hw-sub rv d2">How talking to her works</div>
     <div class="hw-flow rv d3">
-      <div><i>01 · DESK</i><b>Tap &amp; speak</b><span>The I²S mic records at 16 kHz and stops by itself when you pause.</span></div>
+      <div><i>01 · DESK</i><b>Flip &amp; speak</b><span>The I²S mic records at 16 kHz and stops by itself when you pause.</span></div>
       <div><i>02 · WI-FI</i><b>Stream</b><span>Audio streams live to the server over HTTPS (Tailscale Funnel), with a key.</span></div>
       <div><i>03 · SERVER</i><b>Understand</b><span>Whisper turns it into text, then the same agent team as the app answers.</span></div>
       <div><i>04 · SERVER</i><b>Voice</b><span>The reply is spoken by a neural voice and shrunk to 8 kHz so it streams smoothly.</span></div>
@@ -398,9 +398,8 @@
       <div><b>OLED 128×64</b><span>Her face: pixel eyes for every mood, and the clock</span></div>
       <div><b>INMP441 mic</b><span>Digital I²S microphone for talking (and noticing a loud clap)</span></div>
       <div><b>MAX98357A amp</b><span>I²S amplifier driving a small speaker</span></div>
-      <div><b>MPU6050</b><span>Accelerometer and gyro: knows when she falls over</span></div>
+      <div><b>MPU6050</b><span>Accelerometer: a quick flip starts a conversation, and she knows when she falls over</span></div>
       <div><b>HC-SR501 PIR</b><span>Motion sensor in the dome on her head</span></div>
-      <div><b>Copper-foil touch</b><span>Tap her head to talk, using the ESP32's touch pins</span></div>
       <div><b>PLA shell</b><span>Press-fit face and lid, pegged headphones, no screws</span></div>
     </div>
     <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Real photos coming once the printed body arrives.</p>
@@ -546,7 +545,7 @@
       ['Mail tracking', '"Track hackathons in my mail" and it pings you about every new matching email.'],
       ['A pixel companion', 'A little robot that mirrors your day: guitar at guitar time, a bandana on runs, a book while you study.'],
       ['Daily calls & repeats', '"Call me every day at 9" or "remind me every Monday": calls and reminders that repeat on their own.'],
-      ['A desk body', 'An ESP32 robot with pixel eyes that show her mood. Tap and talk to her, and she asks for help if knocked over.'],
+      ['A desk body', 'An ESP32 robot with pixel eyes that show her mood. Flip her to talk, and she asks for help if knocked over.'],
       ['Morning briefing call', 'Rings at 7:30 like a real call: yesterday, today\'s classes, to-dos and goals.'],
     ];
     const track = document.getElementById('track');
