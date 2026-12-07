@@ -53,7 +53,10 @@ book while I study), and in free time plays her handheld, checks a pocket watch 
 | **News & web** | Follows stories I care about, reads any link I share, searches the web for live answers |
 | **Slides** | Upload lecture slides and it walks me through them out loud |
 | **Memory** | Remembers routines, people and preferences across devices |
-| **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and the time, flip her upside down and back to talk to her out loud, a motion sensor says hello when I sit down, and if she gets knocked over she asks for help and pings my phone |
+| **Attendance (VTOP)** | I log in once in the app; it reads my attendance, says how many classes I can miss, and warns me before 75% |
+| **Location reminders** | "Remind me to call mom when I leave the hostel": reminders that go off when I arrive at or leave a place |
+| **Exam prep** | Tracks a syllabus to the exam: done and left, the pace I need, and what to revise today |
+| **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and flash the time, my next class, steps and spending; I talk to her from the app's Hardware tab and she answers out loud; she says Orion's check-ins (focus mode pauses her), and if she gets knocked over she asks for help and pings my phone |
 
 ## How it's built
 
@@ -87,7 +90,7 @@ flowchart LR
 | Integrations | Google Calendar, Tasks and Gmail APIs; Health Connect; Google News |
 | App | Expo / React Native (Android + web), custom Kotlin module (calls, picture-in-picture, Clock app) |
 | Look | Hand-made pixel art and pixel effects (pixelfx), Silkscreen / Pixelify Sans / Nunito |
-| Hardware | ESP32, OLED, I2S mic + amp, MPU6050 and PIR sensors, OpenSCAD-designed 3D-printed body; audio streamed over Tailscale Funnel |
+| Hardware | ESP32, OLED, I2S mic + amp, MPU6050 sensor, OpenSCAD-designed 3D-printed body; she holds a request open to the server over Tailscale Funnel so it can reach her instantly |
 | Plumbing | Expo push + Firebase, over-the-air updates, Tailscale to reach the laptop from anywhere |
 | Cost | Free: every service runs on a free tier |
 

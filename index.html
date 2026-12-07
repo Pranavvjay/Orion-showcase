@@ -324,18 +324,18 @@
     <div class="hw-grid">
       <div class="hw-copy rv d2">
         <h2>She lives on my desk, too.</h2>
-        <p>A small robot with pixel eyes that show how she's feeling, the same Orion as on the phone. Flip her upside down and back, then just talk: she listens, thinks on the server and answers out loud. Everything is plugged together with jumper wires, so no soldering at all.</p>
+        <p>A small robot with pixel eyes that show how she's feeling, the same Orion as on the phone. Talk to her from the Orion app's Hardware tab: you speak into your phone or laptop, she thinks on the server and answers out loud through her own speaker. Between her moods she flashes what's next, and she says Orion's check-ins out loud. Everything is plugged together with jumper wires, so no soldering at all.</p>
         <div class="hw-does">
           <div><b>Moods</b><span>Her OLED eyes follow the app: calm, happy, thinking, sleepy at night.</span></div>
-          <div><b>Talk</b><span>Flip her over and back to talk. She stops listening when you pause and replies through her speaker.</span></div>
-          <div><b>Hello</b><span>A motion sensor notices when I sit down and she wakes up to greet me.</span></div>
+          <div><b>Talk</b><span>Hold to talk in the app's Hardware tab (or type), and she answers out loud. Flipping her over starts her own mic too.</span></div>
+          <div><b>Check-ins</b><span>She says Orion's check-ins and nudges out loud, quiet at night. Focus mode pauses her for 30 min to 2 hours.</span></div>
+          <div><b>Glance</b><span>Between her eyes she flashes the time, the class on now or next, steps today and money spent today.</span></div>
           <div><b>Help!</b><span>If she's knocked over she looks dizzy, asks for help and pings my phone.</span></div>
-          <div><b>Clock</b><span>Shows the time between moods.</span></div>
-        </div>
+                  </div>
       </div>
       <figure class="hw-fig rv d3">
         <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
-        <svg viewBox="0 0 400 330" role="img" aria-label="Drawing of Orion's desk body: a rounded robot head with headphones, a motion sensor dome on top and two glowing pixel eyes on its screen">
+        <svg viewBox="0 0 400 330" role="img" aria-label="Drawing of Orion's desk body: a rounded robot head with headphones, a dome on top and two glowing pixel eyes on its screen">
           <defs>
             <linearGradient id="hwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38d3f5"/><stop offset=".55" stop-color="#4c8dff"/><stop offset="1" stop-color="#7b61ff"/></linearGradient>
             <filter id="hwglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -373,10 +373,9 @@
           </g>
           <!-- labels -->
           <g font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing=".6" fill="rgba(240,237,230,.55)">
-            <path d="M226 66 L262 48 H318" fill="none" stroke="rgba(240,237,230,.3)"/><text x="322" y="51">MOTION</text>
             <path d="M122 150 L56 150 L44 138" fill="none" stroke="rgba(240,237,230,.3)"/><text x="6" y="132">OLED EYES</text>
             <path d="M176 262 L130 286 H64" fill="none" stroke="rgba(240,237,230,.3)"/><text x="10" y="289">SPEAKER</text>
-            <path d="M205 90 L250 18 H300" fill="none" stroke="rgba(240,237,230,.3)"/><text x="304" y="21">FLIP TO TALK</text>
+            <path d="M205 90 L250 18 H300" fill="none" stroke="rgba(240,237,230,.3)"/><text x="304" y="21">TALK FROM THE APP</text>
           </g>
         </svg>
         <figcaption><span>Mood: <b id="hwMood">CALM</b></span><span>Designed in OpenSCAD · 8.8 × 7.7 × 7.4 cm</span></figcaption>
@@ -385,9 +384,9 @@
 
     <div class="hw-sub rv d2">How talking to her works</div>
     <div class="hw-flow rv d3">
-      <div><i>01 · DESK</i><b>Flip &amp; speak</b><span>The I²S mic records at 16 kHz and stops by itself when you pause.</span></div>
-      <div><i>02 · WI-FI</i><b>Stream</b><span>Audio streams live to the server over HTTPS (Tailscale Funnel), with a key.</span></div>
-      <div><i>03 · SERVER</i><b>Understand</b><span>Whisper turns it into text, then the same agent team as the app answers.</span></div>
+      <div><i>01 · APP</i><b>Hold &amp; speak</b><span>The phone or laptop records you; Whisper turns it into text.</span></div>
+      <div><i>02 · SERVER</i><b>Understand</b><span>The same agent team as the app works out the answer.</span></div>
+      <div><i>03 · SERVER</i><b>Wake her</b><span>She keeps a request waiting at the server (Tailscale Funnel, with a key), so it answers her at once.</span></div>
       <div><i>04 · SERVER</i><b>Voice</b><span>The reply is spoken by a neural voice and shrunk to 8 kHz so it streams smoothly.</span></div>
       <div><i>05 · DESK</i><b>Speak back</b><span>The ESP32 buffers it, upsamples and plays it through the amp and speaker.</span></div>
     </div>
@@ -395,14 +394,13 @@
     <div class="hw-sub rv d2">What she's made of</div>
     <div class="hw-parts rv d3">
       <div><b>ESP32</b><span>Dual-core Wi-Fi board running the firmware (FreeRTOS tasks for mic, speaker, Wi-Fi)</span></div>
-      <div><b>OLED 128×64</b><span>Her face: pixel eyes for every mood, and the clock</span></div>
-      <div><b>INMP441 mic</b><span>Digital I²S microphone for talking (and noticing a loud clap)</span></div>
+      <div><b>OLED 128×64</b><span>Her face: pixel eyes for every mood, plus the time, next class, steps and spending</span></div>
+      <div><b>INMP441 mic</b><span>Digital I²S microphone: her own ears when you flip her (and noticing a loud clap)</span></div>
       <div><b>MAX98357A amp</b><span>I²S amplifier driving a small speaker</span></div>
-      <div><b>MPU6050</b><span>Accelerometer: a quick flip starts a conversation, and she knows when she falls over</span></div>
-      <div><b>HC-SR501 PIR</b><span>Motion sensor in the dome on her head</span></div>
+      <div><b>MPU6050</b><span>Accelerometer: she knows when she falls over, and a quick flip starts her listening</span></div>
       <div><b>PLA shell</b><span>Press-fit face and lid, pegged headphones, no screws</span></div>
     </div>
-    <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Real photos coming once the printed body arrives.</p>
+    <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Assembled in her printed shell with tape and zip ties; photos coming soon.</p>
   </section>
 </main>
 
@@ -545,7 +543,10 @@
       ['Mail tracking', '"Track hackathons in my mail" and it pings you about every new matching email.'],
       ['A pixel companion', 'A little robot that mirrors your day: guitar at guitar time, a bandana on runs, a book while you study.'],
       ['Daily calls & repeats', '"Call me every day at 9" or "remind me every Monday": calls and reminders that repeat on their own.'],
-      ['A desk body', 'An ESP32 robot with pixel eyes that show her mood. Flip her to talk, and she asks for help if knocked over.'],
+      ['Attendance from VTOP', 'Log in once in the app and it reads your attendance: how many classes you can miss, and a nudge before 75%.'],
+      ['Location reminders', '"Remind me to call mom when I leave the hostel": reminders that go off when you arrive or leave a place.'],
+      ['Exam prep tracker', 'Track a syllabus to the exam: what\'s done, what\'s left, the pace you need, and what to revise today.'],
+      ['A desk body', 'An ESP32 robot with pixel eyes. Talk to her from the app and she answers out loud, says your check-ins, and flashes your next class.'],
       ['Morning briefing call', 'Rings at 7:30 like a real call: yesterday, today\'s classes, to-dos and goals.'],
     ];
     const track = document.getElementById('track');
