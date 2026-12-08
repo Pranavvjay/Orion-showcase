@@ -187,6 +187,11 @@
   .hw-parts div { padding: 14px 16px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
   .hw-parts b { display: block; font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
   .hw-parts span { font-size: 12.5px; line-height: 1.4; color: rgba(var(--ink-rgb), .62); }
+  .hw-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .hw-photos figure { margin: 0; border: 1px solid var(--grid); background: rgba(var(--bg-rgb), .72); min-width: 0; }
+  .hw-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
+  .hw-photos figcaption { padding: 10px 12px; font-size: 12.5px; line-height: 1.4; color: rgba(var(--ink-rgb), .72); }
+  .hw-photos figcaption i { font: 400 10px var(--mono); font-style: normal; letter-spacing: .06em; color: var(--dim); margin-right: 8px; }
   .hw-note { margin: 14px 0 0 1px; font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
   @media (max-width: 900px) {
     #hardware { padding: 110px 16px 60px; }
@@ -203,6 +208,7 @@
     .hw-flow div:last-child { border-bottom: 0; }
     .hw-flow div:not(:last-child)::after { content: "↓"; right: auto; left: 16px; top: auto; bottom: -9px; }
     .hw-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hw-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hw-eyes .blink { animation: none; }
@@ -382,6 +388,14 @@
       </figure>
     </div>
 
+    <div class="hw-sub rv d2">From wires to Orion</div>
+    <div class="hw-photos rv d3">
+      <figure><img src="assets/hardware/1-wired.jpg" alt="The screen and parts wired to a mini breadboard on the desk, before the body" loading="lazy" width="1400" height="787"><figcaption><i>01</i>Wired on the desk</figcaption></figure>
+      <figure><img src="assets/hardware/2-parts.jpg" alt="All the parts wired up next to the empty 3D-printed shell" loading="lazy" width="1400" height="787"><figcaption><i>02</i>Parts beside her empty shell</figcaption></figure>
+      <figure><img src="assets/hardware/3-inside.jpg" alt="Inside the shell: breadboard, tilt sensor and wiring, with the screen out front showing her dizzy 'help!' face" loading="lazy" width="1051" height="1400"><figcaption><i>03</i>Inside her shell (she thinks she fell)</figcaption></figure>
+      <figure><img src="assets/hardware/5-after.jpg" alt="Orion's finished desk body: orange pixel face, white shell, black headphones, smiling pixel eyes" loading="lazy" width="1400" height="1051"><figcaption><i>04</i>Done: headphones on, mid-sentence</figcaption></figure>
+    </div>
+
     <div class="hw-sub rv d2">How talking to her works</div>
     <div class="hw-flow rv d3">
       <div><i>01 · APP</i><b>Hold &amp; speak</b><span>The phone or laptop records you; Whisper turns it into text.</span></div>
@@ -400,7 +414,7 @@
       <div><b>MPU6050</b><span>Accelerometer: she knows when she falls over, and a quick flip starts her listening</span></div>
       <div><b>PLA shell</b><span>Press-fit face and lid, pegged headphones, no screws</span></div>
     </div>
-    <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Assembled in her printed shell with tape and zip ties; photos coming soon.</p>
+    <p class="hw-note rv d4">Built with pre-soldered modules, jumper wires and a mini breadboard. Assembled in her printed shell with tape and zip ties.</p>
   </section>
 </main>
 

@@ -58,6 +58,24 @@ book while I study), and in free time plays her handheld, checks a pocket watch 
 | **Exam prep** | Tracks a syllabus to the exam: done and left, the pace I need, and what to revise today |
 | **Desk body** | An ESP32 desk robot in a 3D-printed shell: OLED eyes show her mood and flash the time, my next class, steps and spending; I talk to her from the app's Hardware tab and she answers out loud; she says Orion's check-ins (focus mode pauses her), and if she gets knocked over she asks for help and pings my phone |
 
+## The desk body
+
+Orion also lives on my desk: an ESP32 robot in a 3D-printed shell. Her eyes show her mood, she
+flashes the time, my next class, steps and spending, says Orion's check-ins out loud, and I talk to
+her from the app's Hardware tab. No soldering: jumper wires, a mini breadboard, tape and zip ties.
+
+| Before: wired on the desk | After: in her shell |
+|---|---|
+| ![The screen and parts wired to a mini breadboard on the desk](assets/hardware/1-wired.jpg) | ![Orion's finished desk body: orange pixel face, white shell, black headphones, smiling pixel eyes](assets/hardware/5-after.jpg) |
+
+<details><summary>More build photos</summary>
+
+| Parts beside the empty shell | Inside her shell | Face on, still open |
+|---|---|---|
+| ![All the parts wired up next to the empty 3D-printed shell](assets/hardware/2-parts.jpg) | ![Inside the shell: breadboard, tilt sensor and wiring](assets/hardware/3-inside.jpg) | ![Her printed face on with glowing pixel eyes, the shell still open](assets/hardware/4-face.jpg) |
+
+</details>
+
 ## How it's built
 
 A small team of agents instead of one big prompt: a router decides which skills a message needs, so
